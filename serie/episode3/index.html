@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extra French · Episode 3</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#1d1a2b;color:#fff}
+#app{display:flex;flex-direction:column;height:100%;max-width:1300px;margin:0 auto;padding:10px}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 4px 10px}
+#bar h1{font-size:20px;margin:0}
+#bar .pill{background:#ffffff1a;padding:6px 14px;border-radius:20px;font-weight:bold}
+#main{flex:1;display:flex;gap:14px;min-height:0}
+#vwrap{flex:1.7;position:relative;background:#000;border-radius:14px;overflow:hidden;min-height:200px}
+#player,#vwrap iframe{position:absolute;inset:0;width:100%;height:100%}
+#side{flex:1;min-width:300px;background:#2b2740;border-radius:14px;padding:16px;display:flex;flex-direction:column;overflow:auto}
+#dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dot{width:18px;height:18px;border-radius:50%;background:#ffffff33}
+.dot.ok{background:#4cd964}.dot.half{background:#ffcc00}.dot.bad{background:#ff5b5b}
+#q h2{font-size:24px;margin:6px 0 14px;line-height:1.25}
+.opt{background:#fff;color:#222;border:3px solid transparent;border-radius:14px;padding:14px 16px;font-size:20px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#4cd964;color:#fff}.opt.bad{background:#ff5b5b;color:#fff}
+.btn{background:#ff8a00;color:#fff;border:0;border-radius:26px;padding:12px 22px;font-size:20px;font-weight:bold;margin:6px 8px 0 0;cursor:pointer}
+.btn.alt{background:#6a5acd}
+#lex{margin-top:14px;border-top:2px solid #ffffff22;padding-top:10px;flex:1;min-height:140px;display:flex;flex-direction:column}
+#lex h3{margin:0 0 8px;font-size:18px;color:#ffb347}
+#lexl{overflow:auto;font-size:16px;line-height:1.35}
+.lw{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid #ffffff14}
+.lw b{color:#fff}.lw span{color:#cfc9ee;text-align:right}
+#hint{opacity:.85;font-size:17px;line-height:1.4}
+#fb{min-height:28px;font-size:18px;font-weight:bold;margin:4px 0}
+#ov{position:fixed;inset:0;background:#1d1a2bf2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;z-index:9}
+#ov h1{margin:0;font-size:38px;color:#ffb347}#ov p{margin:0;font-size:20px;max-width:620px;line-height:1.4}
+.big{font-size:80px;font-weight:bold}
+@media (max-width:760px){#main{flex-direction:column}#side{min-width:0}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="bar"><h1>🎬 Extra French · Episode 3</h1><span class="pill">Punkte: <b id="pts">0</b></span></div>
+ <div id="main"><div id="vwrap"><div id="player"></div></div>
+  <div id="side"><div id="dots"></div><div id="q"><div id="hint">Schau die Folge aufmerksam. An manchen Stellen hält das Video an und stellt dir eine Frage auf Französisch. Klicke die richtige Antwort an.</div></div><div id="fb"></div><div id="act"></div><div id="lex"><h3>📖 Lexique · wichtige Wörter</h3><div id="lexl"></div></div></div></div>
+</div>
+<div id="ov"><h1>Extra French · Episode 3</h1><p>Schau die Folge. Das Video hält an einigen Stellen an, dann beantwortest du eine einfache Frage. Klicke nur die richtige Antwort an, schreiben musst du nichts.</p><p style="font-size:17px;opacity:.8">Richtig im ersten Versuch: 10 Punkte. Im zweiten: 5 Punkte. Ton einschalten. Rechts unten findest du die wichtigen Wörter der Folge, lies sie vorher kurz durch.</p><button class="btn" id="go">▶ Los geht’s</button></div>
+<script>
+const EP={id:'mNzbzZEJwm0',title:'Episode 3',back:15,qs:[
+{t:90,q:'Qu’est-ce qu’Annie adore ?',o:['Le chocolat','Le fromage','Le café'],a:0,h:'Annie écrit à « Roméo »: « J’adore … »'},
+{t:238,q:'Qu’est-ce que Sam, Sacha et Annie font ?',o:['De l’exercice','La cuisine','Du shopping'],a:0,h:'Ils suivent une vidéo de sport.'},
+{t:286,q:'Qu’est-ce qu’Annie a mis sur internet ?',o:['Une annonce pour trouver un petit copain','Une photo de son chien','Une recette'],a:0,h:'Nico et Sam regardent son annonce.'},
+{t:352,q:'Combien de messages Annie a-t-elle reçus ?',o:['Trois','Cinq','Dix'],a:0,h:'Annie dit: « Oh, c’est top, j’ai … messages ».'},
+{t:412,q:'Qu’est-ce que Nico parie ?',o:['Il trouve une copine sur internet','Il gagne à la loterie','Il achète une voiture'],a:0,h:'« Je parie que je me trouve une nana sur internet. »'},
+{t:452,q:'Qu’est-ce que Sam doit faire ?',o:['Une lessive','La vaisselle','Le ménage'],a:0,h:'Sacha demande: « Sam, tu peux faire …, s’il te plaît ? »'},
+{t:825,q:'Combien de messages Sam et Nico ont-ils ?',o:['633','63','333'],a:0,h:'« Nous avons … messages ! »'},
+{t:888,q:'Pourquoi les filles écrivent à Sam et Nico ?',o:['Elles croient qu’ils sont millionnaires','Elles aiment la danse','Elles cherchent du travail'],a:0,h:'Le message parle de voitures de course et d’argent.'},
+{t:990,q:'À quelle heure est le rendez-vous ?',o:['À 22 heures','À 20 heures','À minuit'],a:0,h:'« Rendez-vous chez vous ce soir après le spectacle, … »'},
+{t:1072,q:'Quel programme Sam a-t-il utilisé pour la lessive ?',o:['Très chaud','Froid','Délicat'],a:0,h:'Sacha n’était pas contente.'},
+{t:1215,q:'Quelle phrase Sam apprend pour les filles ?',o:['Tu as un sourire magnifique.','Tu as un grand chien.','Tu es très petite.'],a:0,h:'Sacha: « Pas souris, sourire ! »'},
+{t:1417,q:'Quelle question Nico pose encore ?',o:['C’est quoi un taxidermiste ?','Où est le chien ?','Quelle heure est-il ?'],a:0,h:'Il pose cette question depuis le début de l’épisode.'}]};
+const $=id=>document.getElementById(id);
+let P,pts=0,idx=0,tries=0,cur=null,timer=null,ready=false,started=false,res=[];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const LEX=[["le chocolat", "die Schokolade"], ["les animaux", "die Tiere"], ["adorer", "lieben, sehr mögen"], ["faire de l’exercice", "Sport machen"], ["la tête / les bras / les jambes", "der Kopf / die Arme / die Beine"], ["lever / baisser", "heben / senken"], ["j’ai mal aux jambes", "mir tun die Beine weh"], ["une annonce", "eine Anzeige"], ["un petit copain", "ein Freund (Partner)"], ["le message", "die Nachricht"], ["je te parie que …", "ich wette, dass …"], ["une nana (fam.)", "eine Frau, ein Mädchen"], ["la lessive", "die Wäsche"], ["arroser la plante", "die Pflanze giessen"], ["danser", "tanzen"], ["les voitures de course", "die Rennautos"], ["l’argent", "das Geld"], ["le millionnaire", "der Millionär"], ["le parfum / l’odeur", "das Parfüm / der Geruch"], ["très chaud", "sehr heiss"], ["le cybercafé", "das Internetcafé"], ["la danseuse", "die Tänzerin"], ["le rendez-vous", "die Verabredung"], ["le sourire", "das Lächeln"], ["les yeux / les cheveux", "die Augen / die Haare"], ["tricher", "schummeln"], ["le piège", "die Falle"], ["bête", "dumm"]];
+$('lexl').innerHTML=LEX.map(w=>'<div class="lw"><b>'+w[0]+'</b><span>'+w[1]+'</span></div>').join('');
+$('dots').innerHTML=EP.qs.map(()=>'<span class="dot"></span>').join('');
+function onYouTubeIframeAPIReady(){P=new YT.Player('player',{videoId:EP.id,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'fr',hl:'fr'},events:{onReady:()=>{ready=true},onStateChange:e=>{if(e.data===0)finish()},onError:e=>{$('vwrap').innerHTML='<div style="padding:30px;font-size:18px">Das Video kann hier nicht abgespielt werden (Fehler '+e.data+'). <br><br><a style="color:#ffb347" target="_blank" href="https://youtu.be/'+EP.id+'">Auf YouTube öffnen</a></div>'}}})}
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+$('go').onclick=()=>{$('ov').style.display='none';started=true;if(ready)P.playVideo();else{const w=setInterval(()=>{if(ready){clearInterval(w);P.playVideo()}},200)}timer=setInterval(tick,300)};
+function tick(){if(!ready||cur||!started)return;let t=0;try{t=P.getCurrentTime()}catch(e){return}
+ if(idx<EP.qs.length&&t>=EP.qs[idx].t&&t<EP.qs[idx].t+40){ask()}
+ else if(idx<EP.qs.length&&t>=EP.qs[idx].t+40){res[idx]=0;mark(idx,'bad');idx++}}
+function mark(i,c){document.querySelectorAll('.dot')[i].className='dot '+c}
+function ask(){cur=EP.qs[idx];tries=0;P.pauseVideo();const o=shuffle(cur.o.map((t,i)=>({t,i})));
+ $('q').innerHTML='<h2></h2>';$('q').firstChild.textContent=cur.q;$('fb').textContent='';$('act').innerHTML='';
+ o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>pick(b,x.i===cur.a);$('q').appendChild(b)})}
+function pick(b,ok){if(b.classList.contains('bad')||b.classList.contains('ok'))return;
+ if(ok){tries++;const p=tries===1?10:5;pts+=p;$('pts').textContent=pts;b.classList.add('ok');lock();$('fb').textContent=tries===1?'✔ Richtig! +10':'✔ Richtig! +5';mark(idx,tries===1?'ok':'half');next()}
+ else{tries++;b.classList.add('bad');if(tries>=2){lock();[...document.querySelectorAll('.opt')].forEach(x=>{if(x.textContent===cur.o[cur.a])x.classList.add('ok')});$('fb').textContent='✘ Richtig ist: '+cur.o[cur.a];mark(idx,'bad');next()}
+  else{$('fb').textContent='Nicht ganz. Tipp: '+cur.h;$('act').innerHTML='<button class="btn alt" id="rew">🔁 Szene nochmals sehen</button>';$('rew').onclick=()=>{const t=Math.max(0,cur.t-EP.back);P.seekTo(t,true);P.playVideo();$('fb').textContent='Schau genau hin. Das Video hält gleich wieder an.';$('act').innerHTML='';const w=setInterval(()=>{if(P.getCurrentTime()>=cur.t){clearInterval(w);P.pauseVideo();$('fb').textContent='Versuch es nochmals (5 Punkte).'}},250)}}}}
+function lock(){document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none')}
+function next(){$('act').innerHTML='<button class="btn" id="nx">Weiter ▶</button>';$('nx').onclick=()=>{res[idx]=tries;idx++;cur=null;$('q').innerHTML='<div id="hint">Schau weiter …</div>';$('fb').textContent='';$('act').innerHTML='';P.playVideo()}}
+function finish(){clearInterval(timer);const max=EP.qs.length*10;let sc=pts;
+ $('ov').style.display='flex';$('ov').innerHTML='<h1>Folge zu Ende!</h1><div class="big">'+sc+' / '+max+'</div><p>'+(sc>=max*.8?'🏆 Sehr gut gehört!':sc>=max*.5?'👍 Gut gemacht. Schau die Folge ruhig noch einmal.':'Schau die Folge nochmals mit Untertiteln und versuche es neu.')+'</p><p>✏️ Trage deine Punkte im Dossier ein (Episode 3).</p><button class="btn" onclick="location.reload()">Nochmals spielen</button>';}
+</script>
+</body>
+</html>
