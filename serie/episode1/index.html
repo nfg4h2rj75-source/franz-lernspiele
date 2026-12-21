@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extra French · Episode 1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#1d1a2b;color:#fff}
+#app{display:flex;flex-direction:column;height:100%;max-width:1300px;margin:0 auto;padding:10px}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 4px 10px}
+#bar h1{font-size:20px;margin:0}
+#bar .pill{background:#ffffff1a;padding:6px 14px;border-radius:20px;font-weight:bold}
+#main{flex:1;display:flex;gap:14px;min-height:0}
+#vwrap{flex:1.7;position:relative;background:#000;border-radius:14px;overflow:hidden;min-height:200px}
+#player,#vwrap iframe{position:absolute;inset:0;width:100%;height:100%}
+#side{flex:1;min-width:300px;background:#2b2740;border-radius:14px;padding:16px;display:flex;flex-direction:column;overflow:auto}
+#dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.dot{width:18px;height:18px;border-radius:50%;background:#ffffff33}
+.dot.ok{background:#4cd964}.dot.half{background:#ffcc00}.dot.bad{background:#ff5b5b}
+#q h2{font-size:24px;margin:6px 0 14px;line-height:1.25}
+.opt{background:#fff;color:#222;border:3px solid transparent;border-radius:14px;padding:14px 16px;font-size:20px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:#4cd964;color:#fff}.opt.bad{background:#ff5b5b;color:#fff}
+.btn{background:#ff8a00;color:#fff;border:0;border-radius:26px;padding:12px 22px;font-size:20px;font-weight:bold;margin:6px 8px 0 0;cursor:pointer}
+.btn.alt{background:#6a5acd}
+#hint{opacity:.85;font-size:17px;line-height:1.4}
+#fb{min-height:28px;font-size:18px;font-weight:bold;margin:4px 0}
+#ov{position:fixed;inset:0;background:#1d1a2bf2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;z-index:9}
+#ov h1{margin:0;font-size:38px;color:#ffb347}#ov p{margin:0;font-size:20px;max-width:620px;line-height:1.4}
+.big{font-size:80px;font-weight:bold}
+@media (max-width:760px){#main{flex-direction:column}#side{min-width:0}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="bar"><h1>🎬 Extra French · Episode 1</h1><span class="pill">Punkte: <b id="pts">0</b></span></div>
+ <div id="main"><div id="vwrap"><div id="player"></div></div>
+  <div id="side"><div id="dots"></div><div id="q"><div id="hint">Schau die Folge aufmerksam. An manchen Stellen hält das Video an und stellt dir eine Frage auf Französisch. Klicke die richtige Antwort an.</div></div><div id="fb"></div><div id="act"></div></div></div>
+</div>
+<div id="ov"><h1>Extra French · Episode 1</h1><p>Schau die Folge. Das Video hält an einigen Stellen an, dann beantwortest du eine einfache Frage. Klicke nur die richtige Antwort an, schreiben musst du nichts.</p><p style="font-size:17px;opacity:.8">Richtig im ersten Versuch: 10 Punkte. Im zweiten: 5 Punkte. Ton einschalten.</p><button class="btn" id="go">▶ Los geht’s</button></div>
+<script>
+const EP={id:'qeu3Y8c2Ynk',title:'Episode 1',back:15,qs:[
+{t:28,q:'Qui est amoureuse de Nico ?',o:['Annie','Sacha','Sam'],a:0,h:'Écoute le début: « Annie est amoureuse de Nico ».'},
+{t:102,q:'Que dit Sacha à Patrick au téléphone ?',o:['C’est fini entre nous.','Je t’aime beaucoup.','Bon appétit !'],a:0,h:'Sacha parle à son ami Patrick.'},
+{t:192,q:'D’où vient la lettre pour Sacha ?',o:['Des États-Unis','De Suisse','De Paris'],a:0,h:'La lettre vient d’Amérique.'},
+{t:238,q:'Qui est Sam ?',o:['Le correspondant de Sacha','Le frère de Nico','Le chien d’Annie'],a:0,h:'Sam écrivait à Sacha il y a sept ans.'},
+{t:630,q:'Où habite Sam, selon lui ?',o:['Dans un musée','Dans un hôtel','Dans une école'],a:0,h:'Sam dit: « J’habite dans un musée ».'},
+{t:872,q:'Qu’est-ce qu’ils achètent pour midi ?',o:['Du jambon','Du poisson','Des pommes'],a:0,h:'Nico demande: « Qu’est-ce que tu préfères ? »'},
+{t:995,q:'Où est le chien, selon Nico ?',o:['Dans le four','Dans la douche','Dans le lit'],a:0,h:'Nico apprend cette phrase à Sam.'},
+{t:1265,q:'Sam est riche. Qu’est-ce qu’il veut ?',o:['Des amis','Un vélo','Une voiture'],a:0,h:'« Je veux des amis ».'},
+{t:1360,q:'Quelle fête est-ce aujourd’hui ?',o:['Le 14 juillet','Noël','Pâques'],a:0,h:'C’est une fête nationale en France.'}]};
+const $=id=>document.getElementById(id);
+let P,pts=0,idx=0,tries=0,cur=null,timer=null,ready=false,started=false,res=[];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$('dots').innerHTML=EP.qs.map(()=>'<span class="dot"></span>').join('');
+function onYouTubeIframeAPIReady(){P=new YT.Player('player',{videoId:EP.id,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'fr',hl:'fr'},events:{onReady:()=>{ready=true},onStateChange:e=>{if(e.data===0)finish()},onError:e=>{$('vwrap').innerHTML='<div style="padding:30px;font-size:18px">Das Video kann hier nicht abgespielt werden (Fehler '+e.data+'). <br><br><a style="color:#ffb347" target="_blank" href="https://youtu.be/'+EP.id+'">Auf YouTube öffnen</a></div>'}}})}
+const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+$('go').onclick=()=>{$('ov').style.display='none';started=true;if(ready)P.playVideo();else{const w=setInterval(()=>{if(ready){clearInterval(w);P.playVideo()}},200)}timer=setInterval(tick,300)};
+function tick(){if(!ready||cur||!started)return;let t=0;try{t=P.getCurrentTime()}catch(e){return}
+ if(idx<EP.qs.length&&t>=EP.qs[idx].t&&t<EP.qs[idx].t+40){ask()}
+ else if(idx<EP.qs.length&&t>=EP.qs[idx].t+40){res[idx]=0;mark(idx,'bad');idx++}}
+function mark(i,c){document.querySelectorAll('.dot')[i].className='dot '+c}
+function ask(){cur=EP.qs[idx];tries=0;P.pauseVideo();const o=shuffle(cur.o.map((t,i)=>({t,i})));
+ $('q').innerHTML='<h2></h2>';$('q').firstChild.textContent=cur.q;$('fb').textContent='';$('act').innerHTML='';
+ o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>pick(b,x.i===cur.a);$('q').appendChild(b)})}
+function pick(b,ok){if(b.classList.contains('bad')||b.classList.contains('ok'))return;
+ if(ok){tries++;const p=tries===1?10:5;pts+=p;$('pts').textContent=pts;b.classList.add('ok');lock();$('fb').textContent=tries===1?'✔ Richtig! +10':'✔ Richtig! +5';mark(idx,tries===1?'ok':'half');next()}
+ else{tries++;b.classList.add('bad');if(tries>=2){lock();[...document.querySelectorAll('.opt')].forEach(x=>{if(x.textContent===cur.o[cur.a])x.classList.add('ok')});$('fb').textContent='✘ Richtig ist: '+cur.o[cur.a];mark(idx,'bad');next()}
+  else{$('fb').textContent='Nicht ganz. Tipp: '+cur.h;$('act').innerHTML='<button class="btn alt" id="rew">🔁 Szene nochmals sehen</button>';$('rew').onclick=()=>{const t=Math.max(0,cur.t-EP.back);P.seekTo(t,true);P.playVideo();$('fb').textContent='Schau genau hin. Das Video hält gleich wieder an.';$('act').innerHTML='';const w=setInterval(()=>{if(P.getCurrentTime()>=cur.t){clearInterval(w);P.pauseVideo();$('fb').textContent='Versuch es nochmals (5 Punkte).'}},250)}}}}
+function lock(){document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none')}
+function next(){$('act').innerHTML='<button class="btn" id="nx">Weiter ▶</button>';$('nx').onclick=()=>{res[idx]=tries;idx++;cur=null;$('q').innerHTML='<div id="hint">Schau weiter …</div>';$('fb').textContent='';$('act').innerHTML='';P.playVideo()}}
+function finish(){clearInterval(timer);const max=EP.qs.length*10;let sc=pts;
+ $('ov').style.display='flex';$('ov').innerHTML='<h1>Folge zu Ende!</h1><div class="big">'+sc+' / '+max+'</div><p>'+(sc>=max*.8?'🏆 Sehr gut gehört!':sc>=max*.5?'👍 Gut gemacht. Schau die Folge ruhig noch einmal.':'Schau die Folge nochmals mit Untertiteln und versuche es neu.')+'</p><p>✏️ Trage deine Punkte im Dossier ein (Episode 1).</p><button class="btn" onclick="location.reload()">Nochmals spielen</button>';}
+</script>
+</body>
+</html>
